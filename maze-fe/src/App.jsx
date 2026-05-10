@@ -2,6 +2,7 @@ import "./styles/App.css";
 import { useState, useRef, useMemo } from "react";
 import Maze from "./components/Maze";
 import Logo from "./components/Logo";
+import MazeSkeleton from "./components/MazeSkeleton";
 import { motion } from "framer-motion";
 import ModalWindow from "./components/ModalWindow";
 import axios from "axios";
@@ -30,12 +31,17 @@ function App() {
   const [size, setSize] = useState(14);
   const [difficulty, setDifficulty] = useState(5);
   const [maze, setMaze] = useState();
+  const [isLoading, setIsLoading] = useState(false);
 
+  // moveDistance is always recomputed from current width + maze size
+  // so it stays correct after any window resize
   const moveDistance = useMemo(() => {
     if (!maze) return 0;
     return (changeMoveDistance(width) * 0.8) / maze.length;
   }, [width, maze]);
 
+  // x/y are derived directly from playerPos × current moveDistance
+  // This means they automatically correct themselves on resize
   const x = playerPos[0] * moveDistance;
   const y = playerPos[1] * moveDistance;
 
@@ -44,6 +50,7 @@ function App() {
 
   const handleSubmit = () => {
     const URL = import.meta.env.VITE_API_URL;
+    setIsLoading(true);
     axios
       .post(`${URL}/api/maze/generate`, { difficulty, size })
       .then((res) => {
@@ -53,8 +60,12 @@ function App() {
         setPlayerPos([0, 0]);
         setShowBestCells(true);
         setShowVisitedCells(true);
+        setIsLoading(false);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        console.log(err);
+        setIsLoading(false);
+      });
   };
 
   function changeMoveDistance(w) {
@@ -100,7 +111,7 @@ function App() {
       )}
 
       <div className="app-container" ref={divRef}>
-        {/* Left panel: Maze or Logo */}
+        {/* Left panel: Maze, Skeleton, or Logo */}
         {maze ? (
           <Maze
             showBestCells={showBestCells}
@@ -124,6 +135,8 @@ function App() {
             x={x}
             y={y}
           />
+        ) : isLoading ? (
+          <MazeSkeleton />
         ) : (
           <Logo />
         )}
@@ -398,8 +411,16 @@ function App() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <button className="minimal-btn" onClick={handleSubmit}>
-                    Generate
+                  <button
+                    className="minimal-btn"
+                    onClick={handleSubmit}
+                    disabled={isLoading}
+                    style={{
+                      opacity: isLoading ? 0.5 : 1,
+                      cursor: isLoading ? "not-allowed" : "pointer",
+                    }}
+                  >
+                    {isLoading ? "Generating…" : "Generate"}
                   </button>
                 </motion.div>
               </div>
