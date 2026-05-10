@@ -1,0 +1,37 @@
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 20px;
+  padding-left: 40px;
+}
+
+.logo-ring {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(184, 201, 163, 0.07) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.logo-image {
+  width: clamp(220px, 28vw, 360px);
+  height: auto;
+  z-index: 1;
+  filter: brightness(0.95) contrast(1.02);
+}
+
+.logo-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-align: center;
+}

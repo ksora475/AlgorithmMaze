@@ -1,0 +1,113 @@
+/* ─── Start Screen ───────────────────────────────────────────────────── */
+.start-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Subtle dot-grid background */
+.start-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Fade vignette over the grid */
+.start-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    transparent 30%,
+    var(--bg) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Content ────────────────────────────────────────────────────────── */
+.start-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.start-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* ─── Title ──────────────────────────────────────────────────────────── */
+.start-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  user-select: none;
+}
+
+.title-line-1 {
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.title-line-2 {
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+/* ─── Rule & description ─────────────────────────────────────────────── */
+.start-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--border-soft);
+  margin: 28px auto;
+}
+
+.start-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+/* ─── CTA Button ─────────────────────────────────────────────────────── */
+.start-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.22s, color 0.22s;
+}
+
+.start-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
