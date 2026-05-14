@@ -76,19 +76,23 @@ function App() {
     return 500;
   }
 
-  const shareToTelegram = () => {
+  const shareToWhatsApp = () => {
     const userPathLength = path.length;
     const shortestPathLength = shortestPath.length;
     const percentage = (userPathLength / shortestPathLength) * 100;
     const percentageDifference = Math.round(percentage - 100);
+
     const subMessage =
       userPathLength === shortestPathLength
         ? "I've managed to solve the maze with the shortest path. Could you do it? "
         : `I've managed to solve the maze with the path which is ${percentageDifference}% longer than the shortest. I bet you could do it better! `;
+
     const message =
-      subMessage + "Try it out at https://a-mazing-journey.azurewebsites.net/";
+      subMessage + "Try it out at https://algorithmmaze.netlify.app/";
+
     const encodedMessage = encodeURIComponent(message);
-    window.open(`https://t.me/share/url?url=${encodedMessage}`, "_blank");
+
+    window.open(`https://wa.me/?text=${encodedMessage}`, "_blank");
   };
 
   return (
@@ -196,7 +200,9 @@ function App() {
                       value={difficulty}
                       onChange={handleDifficultyChange}
                       className="minimal-slider minimal-slider--accent"
-                      style={{ "--pct": `${((difficulty - 1) / (10 - 1)) * 100}%` }}
+                      style={{
+                        "--pct": `${((difficulty - 1) / (10 - 1)) * 100}%`,
+                      }}
                     />
                   </div>
                   <div className="slider-ticks">
@@ -275,7 +281,9 @@ function App() {
                         />
                       </div>
 
-                      <p className="stat-extra">{getStats(path.length, shortestPath?.length)}</p>
+                      <p className="stat-extra">
+                        {getStats(path.length, shortestPath?.length)}
+                      </p>
 
                       {/* Path toggles */}
                       <div className="toggle-group">
@@ -382,7 +390,7 @@ function App() {
                       ) : (
                         <button
                           className="minimal-btn"
-                          onClick={shareToTelegram}
+                          onClick={shareToWhatsApp}
                         >
                           Share
                         </button>
